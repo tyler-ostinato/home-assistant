@@ -1,0 +1,20 @@
+# Secrets — never commit
+.env
+
+# Home Assistant sensitive config
+config/secrets.yaml
+config/home-assistant_v2.db
+config/home-assistant.log
+config/home-assistant.log.*
+config/.cloud/
+config/deps/
+
+# Persistent data directories
+data/
+mosquitto/data/
+mosquitto/log/
+
+# No need to commit these to github
+config/
+docs/
+.claude/

@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: govee2mqtt
+  namespace: home-assistant
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: govee2mqtt
+  template:
+    metadata:
+      labels:
+        app: govee2mqtt
+    spec:
+      containers:
+        - name: govee2mqtt
+          image: ghcr.io/wez/govee2mqtt:latest
+          imagePullPolicy: Always
+          envFrom:
+            - secretRef:
+                name: home-assistant-env
+          env:
+            # Override the hardcoded IP from .env — use the in-cluster mosquitto service
+            - name: GOVEE_MQTT_HOST
+              value: mosquitto
+          volumeMounts:
+            - name: govee2mqtt-data
+              mountPath: /data
+      volumes:
+        - name: govee2mqtt-data
+          persistentVolumeClaim:
+            claimName: govee2mqtt-data

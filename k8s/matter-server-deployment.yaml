@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: matter-server
+  namespace: home-assistant
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: matter-server
+  template:
+    metadata:
+      labels:
+        app: matter-server
+    spec:
+      # NOTE: hostNetwork is required for Thread/Matter multicast device discovery.
+      # In kind, this uses the kind container's network namespace rather than the
+      # physical host network — local Matter/Thread device discovery may not work
+      # over multicast. This is a known kind limitation; bare-metal deployments
+      # will have full multicast access. Port 5580 is still accessible from within
+      # the cluster via the matter-server ClusterIP Service.
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+        - name: matter-server
+          image: ghcr.io/home-assistant-libs/python-matter-server:stable
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5580
+              name: ws
+          env:
+            - name: MPS_LOG_LEVEL
+              value: debug
+          volumeMounts:
+            - name: matter-server-data
+              mountPath: /data
+      volumes:
+        - name: matter-server-data
+          persistentVolumeClaim:
+            claimName: matter-server-data

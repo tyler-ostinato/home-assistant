@@ -1,0 +1,193 @@
+# Home Assistant config — ~/development/home-assistant/config/
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: ha-config
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: ""
+  hostPath:
+    path: /home/tostinat/development/home-assistant/config
+  claimRef:
+    name: ha-config
+    namespace: home-assistant
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ha-config
+  namespace: home-assistant
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: ""
+  volumeName: ha-config
+---
+# Home Assistant .storage data — ~/development/home-assistant/data/homeassistant/
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: ha-storage
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: ""
+  hostPath:
+    path: /home/tostinat/development/home-assistant/data/homeassistant
+  claimRef:
+    name: ha-storage
+    namespace: home-assistant
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ha-storage
+  namespace: home-assistant
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: ""
+  volumeName: ha-storage
+---
+# Matter server data — ~/development/home-assistant/data/matter-server/
+# NOTE: Copy from self_hosted/data/matter-server/ with elevated permissions:
+#   sudo cp -r ~/development/self_hosted/data/matter-server/ \
+#              ~/development/home-assistant/data/matter-server/
+#   sudo chown -R 1000:1000 ~/development/home-assistant/data/matter-server/
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: matter-server-data
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: ""
+  hostPath:
+    path: /home/tostinat/development/home-assistant/data/matter-server
+  claimRef:
+    name: matter-server-data
+    namespace: home-assistant
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: matter-server-data
+  namespace: home-assistant
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: ""
+  volumeName: matter-server-data
+---
+# Mosquitto data — ~/development/home-assistant/data/mosquitto/data/
+# NOTE: Copy mosquitto.db with elevated permissions:
+#   sudo cp -r ~/development/self_hosted/apps/home-assistant/mosquitto/data/ \
+#              ~/development/home-assistant/data/mosquitto/data/
+#   sudo chown -R 1883:1883 ~/development/home-assistant/data/mosquitto/data/
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mosquitto-data
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: ""
+  hostPath:
+    path: /home/tostinat/development/home-assistant/data/mosquitto/data
+  claimRef:
+    name: mosquitto-data
+    namespace: home-assistant
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mosquitto-data
+  namespace: home-assistant
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: ""
+  volumeName: mosquitto-data
+---
+# Mosquitto log — ~/development/home-assistant/data/mosquitto/log/
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mosquitto-log
+spec:
+  capacity:
+    storage: 500Mi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: ""
+  hostPath:
+    path: /home/tostinat/development/home-assistant/data/mosquitto/log
+  claimRef:
+    name: mosquitto-log
+    namespace: home-assistant
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mosquitto-log
+  namespace: home-assistant
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 500Mi
+  storageClassName: ""
+  volumeName: mosquitto-log
+---
+# Govee2MQTT data — ~/development/home-assistant/data/govee2mqtt/
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: govee2mqtt-data
+spec:
+  capacity:
+    storage: 500Mi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: ""
+  hostPath:
+    path: /home/tostinat/development/home-assistant/data/govee2mqtt
+  claimRef:
+    name: govee2mqtt-data
+    namespace: home-assistant
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: govee2mqtt-data
+  namespace: home-assistant
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 500Mi
+  storageClassName: ""
+  volumeName: govee2mqtt-data
