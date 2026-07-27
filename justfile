@@ -112,3 +112,27 @@ restart deployment="homeassistant":
 teardown:
     kubectl delete -f k8s/ --context "kind-{{cluster}}" --ignore-not-found
     echo "✓ home-assistant removed from cluster."
+
+# Start matter-server on the host (outside kind) with full network access for IPv6/multicast
+matter-start:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if docker inspect matter-server &>/dev/null; then
+        echo "matter-server container already exists — run 'just matter-stop' first." >&2; exit 1
+    fi
+    docker run -d \
+        --name matter-server \
+        --restart unless-stopped \
+        --network host \
+        -v "$(pwd)/data/matter-server:/data" \
+        ghcr.io/home-assistant-libs/python-matter-server:stable
+    echo "✓ matter-server started on host (ws://192.168.0.232:5580/ws)"
+    echo "  Update the Matter integration in HA UI to use that URL."
+
+# Stop and remove the host matter-server container
+matter-stop:
+    docker rm -f matter-server && echo "✓ matter-server stopped."
+
+# Stream logs from the host matter-server container
+matter-logs:
+    docker logs -f matter-server
